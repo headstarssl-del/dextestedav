@@ -3,6 +3,9 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: macos-15
+    defaults:
+      run:
+        working-directory: Desk
     steps:
       - uses: actions/checkout@v4
       - run: brew install xcodegen && xcodegen generate
@@ -14,4 +17,4 @@ jobs:
           mkdir Payload && cp -R build/Build/Products/Release-iphoneos/Desk.app Payload/
           zip -qr Desk.ipa Payload
       - uses: actions/upload-artifact@v4
-        with: {name: Desk-ipa, path: Desk.ipa}
+        with: {name: Desk-ipa, path: Desk/Desk.ipa}
